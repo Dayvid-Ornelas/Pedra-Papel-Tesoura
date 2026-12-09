@@ -1,87 +1,71 @@
-var elementos = document.querySelectorAll('.player-options div > img')
-var playerOpt = ''
-var inimigoOpt = ''
+// Seleciona apenas as imagens de opção dentro de cada lado.
+// O título de cada lado vive fora desses containers, então nunca é lido como jogada.
+const playerOptions = document.querySelectorAll('.player-options img[data-opt]');
+const enemyImages = document.querySelectorAll('.enemy-options img[data-opt]');
 
-function validarVitoria(){
-    let vencedor = document.querySelector('.vencedor')
-    if(playerOpt == 'papel'){
-        if(inimigoOpt == 'papel'){
-            //Empate
-            vencedor.innerHTML = 'O jogo foi empatado'
-        }else if(inimigoOpt == 'tesoura'){
-            //Inimigo ganhou
-            vencedor.innerHTML = 'O inimigo ganhou'
-        }else if(inimigoOpt == 'pedra'){
-            //player ganhou
-            vencedor.innerHTML = 'O player ganhou'
-        }
-    }
+const vencedorEl = document.querySelector('.vencedor');
+const dicaEl = document.querySelector('.dica');
+const vitoriasPlayerEl = document.getElementById('vitorias-player');
+const vitoriasInimigoEl = document.getElementById('vitorias-inimigo');
+const empatesEl = document.getElementById('empates');
 
-    if(playerOpt == 'tesoura'){
-        if(inimigoOpt == 'papel'){
-            //player ganhou
-            vencedor.innerHTML = 'O player ganhou'
-        }else if(inimigoOpt == 'tesoura'){
-            //empate
-            vencedor.innerHTML = 'O jogo foi empatado'
-        }else if(inimigoOpt == 'pedra'){
-            //inimigo ganhou
-            vencedor.innerHTML = 'O inimigo ganhou'
-        }
-    }
+const placar = { player: 0, inimigo: 0, empates: 0 };
 
-    if(playerOpt == 'pedra'){
-        if(inimigoOpt == 'papel'){
-            //inimigo ganhou
-            vencedor.innerHTML = 'O inimigo ganhou'
-        }else if(inimigoOpt == 'tesoura'){
-            //player ganhou
-            vencedor.innerHTML = 'O player ganhou'
-        }else if(inimigoOpt == 'pedra'){
-            //empate
-            vencedor.innerHTML = 'O jogo foi empatado'
-        }
-    }
+let playerOpt = '';
+let inimigoOpt = '';
+
+function atualizarPlacar() {
+    vitoriasPlayerEl.textContent = placar.player;
+    vitoriasInimigoEl.textContent = placar.inimigo;
+    empatesEl.textContent = placar.empates;
 }
 
-function resetInimigo(){
-    const enemyOptions = document.querySelectorAll('.enemy-options div')
-    for(var i = 0; i < enemyOptions.length; i++){
-        enemyOptions[i].childNodes[0].style.opacity = 0.3
+function limparSelecao(imagens) {
+    imagens.forEach((img) => img.classList.remove('selecionada'));
+}
+
+function validarVitoria() {
+    if (playerOpt === inimigoOpt) {
+        placar.empates++;
+        vencedorEl.textContent = 'Empate!';
+    } else if (
+        (playerOpt === 'pedra' && inimigoOpt === 'tesoura') ||
+        (playerOpt === 'papel' && inimigoOpt === 'pedra') ||
+        (playerOpt === 'tesoura' && inimigoOpt === 'papel')
+    ) {
+        placar.player++;
+        vencedorEl.textContent = 'Você ganhou!';
+    } else {
+        placar.inimigo++;
+        vencedorEl.textContent = 'O inimigo ganhou.';
     }
+
+    atualizarPlacar();
 }
 
-function inimigoJogar(){
-    let rand = Math.floor(Math.random()*3)
+function inimigoJogar() {
+    limparSelecao(enemyImages);
 
-    const enemyOptions = document.querySelectorAll('.enemy-options div')
+    const rand = Math.floor(Math.random() * enemyImages.length);
+    const escolhida = enemyImages[rand];
 
-    resetInimigo()
-
-    for(var i = 0; i < enemyOptions.length; i++){
-        if(i == rand){
-            enemyOptions[i].childNodes[0].style.opacity = 1
-            inimigoOpt = enemyOptions[i].childNodes[0].getAttribute('opt')
-        }
-    }
-
-    validarVitoria()
+    escolhida.classList.add('selecionada');
+    inimigoOpt = escolhida.dataset.opt;
 }
 
-function resetOpacityPlayer(){
-    for(var i = 0; i < elementos.length; i++){
-        elementos[i].style.opacity = 0.3
-    }
+function jogar(imgSelecionada) {
+    limparSelecao(playerOptions);
+    imgSelecionada.classList.add('selecionada');
+    playerOpt = imgSelecionada.dataset.opt;
+
+    inimigoJogar();
+    validarVitoria();
+
+    dicaEl.hidden = false;
 }
 
-for(var i = 0; i < elementos.length; i++){
-    elementos[i].addEventListener('click', function(t){
-        resetOpacityPlayer()
-        t.target.style.opacity = 1
-        playerOpt = t.target.getAttribute('opt')
+playerOptions.forEach((img) => {
+    img.addEventListener('click', () => jogar(img));
+});
 
-        inimigoJogar()
-
-        //alert(playerOpt)
-    })
-}
+atualizarPlacar();

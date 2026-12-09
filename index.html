@@ -9,17 +9,39 @@
 <body>
     <h1>Pedra, papel ou tesoura!</h1>
     <h2 class="vencedor"></h2>
+    <p class="dica" hidden>Escolha outra opção para jogar de novo — não precisa recarregar a página.</p>
     <hr>
     <div class="aling">
-        <div class="player-options">
-            <div><img opt="pedra" src="/img/rock.png" alt="pedra"></div>
-            <div><img opt="papel" src="/img/paper.png" alt="papel"></div>
-            <div><img opt="tesoura" src="/img/scisor.png" alt="tesoura"></div>
+        <div class="lado">
+            <h2 class="titulo">Player</h2>
+            <div class="player-options">
+                <div><img data-opt="pedra" src="img/rock.png" alt="pedra"></div>
+                <div><img data-opt="papel" src="img/paper.png" alt="papel"></div>
+                <div><img data-opt="tesoura" src="img/scisor.png" alt="tesoura"></div>
+            </div>
         </div>
-        <div class="enemy-options">
-            <div><img opt="pedra" src="/img/rock.png" alt="pedra"></div>
-            <div><img opt="papel" src="/img/paper.png" alt="papel"></div>
-            <div><img opt="tesoura" src="/img/scisor.png" alt="tesoura"></div>
+        <div class="lado">
+            <h2 class="titulo">Inimigo</h2>
+            <div class="enemy-options">
+                <div><img data-opt="pedra" src="img/rock.png" alt="pedra"></div>
+                <div><img data-opt="papel" src="img/paper.png" alt="papel"></div>
+                <div><img data-opt="tesoura" src="img/scisor.png" alt="tesoura"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="placar">
+        <div class="placar-item">
+            <span class="placar-numero" id="vitorias-player">0</span>
+            <span>Player</span>
+        </div>
+        <div class="placar-item">
+            <span class="placar-numero" id="empates">0</span>
+            <span>Empates</span>
+        </div>
+        <div class="placar-item">
+            <span class="placar-numero" id="vitorias-inimigo">0</span>
+            <span>Inimigo</span>
         </div>
     </div>
 
