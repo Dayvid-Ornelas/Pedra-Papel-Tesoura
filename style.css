@@ -107,7 +107,7 @@ hr {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: #6b7280;
 }
 
@@ -115,6 +115,21 @@ hr {
     font-size: 1.6rem;
     font-weight: 700;
     color: #1f2430;
+}
+
+#player{
+    color: green;
+    font-weight: 500;
+}
+
+#empate{
+    color: blue;
+    font-weight: 500;
+}
+
+#inimigo{
+    color: red;
+    font-weight: 500;
 }
 
 @media (max-width: 560px) {
